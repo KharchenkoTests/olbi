@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ольденбурзький опитувальник професійного вигорання (OLBI)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#FAF9F6',
+              ink: '#18181B',
+              accent: '#0F4C4C',
+              accentHover: '#0A3636',
+              muted: '#52525B',
+              border: '#E5E2DC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FAF9F6;
+      color: #18181B;
+      -webkit-font-smoothing: antialiased;
+    }
+    .scale-btn {
+      transition: all 0.14s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .scale-btn:hover {
+      transform: translateY(-1px);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#0F4C5C] selection:text-white">
+
+  <!-- Top Header -->
+  <header class="bg-white/95 backdrop-blur-xs border-b border-[#E5E3DD] sticky top-0 z-30 no-print">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-[#0F4C5C] text-white flex items-center justify-center font-semibold text-xs tracking-wider shadow-xs shrink-0">
+          OLBI
+        </div>
+        <div>
+          <span class="text-sm font-semibold text-[#18181B] block leading-tight">
+            Ольденбурзький опитувальник професійного вигорання (OLBI)
+          </span>
+          <span class="text-xs text-[#52525B] hidden sm:inline">
+            Oldenburg Burnout Inventory (E. Demerouti, A. B. Bakker, 2003) • Оцінка виснаження та відчуження
+          </span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="resetTopBtn"
+          type="button"
+          onclick="openResetModal()"
+          class="hidden text-xs font-medium px-3 py-1.5 rounded-lg text-slate-500 hover:text-rose-700 hover:bg-rose-50 transition"
+        >
+          Пройти заново
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+    <!-- SCREEN 1: INTRO & METHODOLOGY DESCRIPTION -->
+    <section id="introScreen" class="bg-white rounded-2xl border border-[#E5E3DD] shadow-xs p-6 sm:p-10 space-y-8">
+      <div class="max-w-3xl space-y-4">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-[#F8F7F4] border border-[#E5E3DD] text-[#0F4C5C] text-xs font-semibold">
+          <span>Інструмент оцінки управлінського ресурсу</span>
+          <span class="text-slate-300">•</span>
+          <span>16 тверджень</span>
+          <span class="text-slate-300">•</span>
+          <span>Орієнтовний час: 3–4 хв</span>
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-semibold text-[#18181B] tracking-tight">
+          Ольденбурзький опитувальник професійного вигорання (OLBI)
+        </h1>
+
+        <p class="text-[#52525B] text-sm sm:text-base leading-relaxed">
+          <strong>Oldenburg Burnout Inventory (OLBI)</strong> — інструмент оцінки, розроблений Євангелією Демеруті та Арнольдом Баккером у 2003 році. Опитувальник складається з 16 тверджень, які оцінюються за 4-бальною шкалою (від 1 до 4 балів), і дозволяє окремо оцінити два виміри стану — виснаження та відчуження від роботи (від 1.00 до 4.00 балів за кожною шкалою без об'єднання в єдиний індекс).
+        </p>
+      </div>
+
+      <!-- Methodology Architecture Cards -->
+      <div class="space-y-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-[#0F4C4C]">
+          Методологічна основа та виміри оцінювання
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[#FAF9F6] rounded-xl p-5 border border-[#E5E2DC] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#0F4C4C]">Шкала 1 • 8 тверджень</span>
+              <span class="text-xs text-[#52525B]">Енергетичний вимір</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#18181B]">Виснаження (Exhaustion)</h3>
+            <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+              Оцінює фізичну, емоційну та когнітивну втому від роботи, дефіцит енергії та здатність відновлюватися між робочими днями (8 тверджень).
+            </p>
+          </div>
+
+          <div class="bg-[#FAF9F6] rounded-xl p-5 border border-[#E5E2DC] space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[#0F4C4C]">Шкала 2 • 8 тверджень</span>
+              <span class="text-xs text-[#52525B]">Мотиваційно-ціннісний вимір</span>
+            </div>
+            <h3 class="text-base font-semibold text-[#18181B]">Відчуження від роботи (Disengagement)</h3>
+            <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">
+              Вимірює дистанціювання від змісту завдань, зниження інтересу та емоційної залученості у професійну діяльність. Проявляється у втраті внутрішнього зв'язку з роботою, негативному ставленні та схильності діяти механічно.
+            </p>
+          </div>
+        </div>
+
+        <!-- OLBI Structural Features -->
+        <div class="bg-[#FAF9F6]/80 rounded-xl p-5 border border-[#E5E2DC] space-y-2.5">
+          <h3 class="text-sm font-semibold text-[#18181B]">
+            Логіка оцінювання за оригінальною методикою
+          </h3>
+          <ul class="text-xs sm:text-sm text-[#52525B] space-y-2 leading-relaxed list-disc pl-5">
+            <li>
+              <strong>16 тверджень за 4-бальною шкалою Лайкерта:</strong> кожне твердження оцінюється від <strong>1</strong> («повністю не згоден») до <strong>4</strong> («повністю згоден»). Твердження порівну розподілені між двома окремими шкалами: 8 пунктів вимірюють <em>Виснаження</em>, інші 8 — <em>Відчуження від роботи</em>.
+            </li>
+            <li>
+              <strong>Два окремі середні бали (від 1.00 до 4.00):</strong> бал за кожною шкалою розраховується окремо як середнє арифметичне її 8 тверджень (без виведення спільного інтегрального індексу). Чим ближче показник до 4.00, тим сильніше виражений відповідний вимір.
+            </li>
+            <li>
+              <strong>Збалансована структура тверджень:</strong> обидві шкали містять порівну прямих та зворотних пунктів для контролю автоматичних відповідей, а роздільний аналіз шкал дозволяє відрізнити <em>енергетичне перевантаження</em> від <em>ціннісного дистанціювання</em>.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Administration Instructions -->
+      <div class="border-t border-[#E5E3DD] pt-6 space-y-5">
+        <div>
+          <h2 class="text-sm font-semibold text-[#1E242B] mb-1.5">Інструкція до заповнення</h2>
+          <p class="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            Нижче наведено 16 тверджень, що стосуються Вашого ставлення до поточної роботи та самопочуття. Оцініть, наскільки Ви згодні з кожним твердженням за 4-бальною шкалою від <strong>1 («Повністю не згоден/згодна»)</strong> до <strong>4 («Повністю згоден/згодна»)</strong>. Орієнтуйтеся на свій типовий стан протягом останніх тижнів.
+          </p>
+        </div>
+
+        <!-- Optional Respondent Context -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="respondentName" class="block text-xs font-medium text-[#1E242B] mb-1.5">
+              ПІБ або роль респондента <span class="text-[#5F6B7A] font-normal">(необов'язково)</span>
+            </label>
+            <input
+              type="text"
+              id="respondentName"
+              placeholder="Наприклад: Олена Мельник, COO"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] bg-white text-sm text-[#1E242B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F4C5C]/20 focus:border-[#0F4C5C] transition"
+            />
+          </div>
+          <div>
+            <label for="sessionNote" class="block text-xs font-medium text-[#1E242B] mb-1.5">
+              Дата або примітка до сесії <span class="text-[#5F6B7A] font-normal">(необов'язково)</span>
+            </label>
+            <input
+              type="text"
+              id="sessionNote"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#CBD5E1] bg-white text-sm text-[#1E242B] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F4C5C]/20 focus:border-[#0F4C5C] transition"
+            />
+          </div>
+        </div>
+
+        <p class="text-xs text-[#5F6B7A] leading-relaxed">
+          Відповіді обробляються лише у вашому браузері й не надсилаються на сервер. Ім'я та примітка потрапляють тільки у звіт, який ви самі скопіюєте або завантажите.
+        </p>
+
+        <div class="pt-1">
+          <button
+            type="button"
+            onclick="startAssessment()"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#0F4C5C] hover:bg-[#0A3642] text-white font-medium text-sm transition shadow-xs flex items-center justify-center gap-2"
+          >
+            <span>Перейти до опитувальника (16 тверджень)</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: QUESTIONNAIRE -->
+    <section id="quizScreen" class="hidden space-y-6">
+      <!-- Progress & Instruction Bar -->
+      <div class="bg-white rounded-2xl border border-[#E5E3DD] p-4 sm:p-5 shadow-xs sticky top-18 z-20">
+        <div class="flex items-center justify-between text-xs font-medium text-[#5F6B7A] mb-2">
+          <span id="stepTitle" class="text-[#1E242B] font-semibold">Частина 1 з 2 • Твердження 1–8</span>
+          <span id="progressCounter">Заповнено: 0 / 16 (0%)</span>
+        </div>
+        <div class="w-full h-2 bg-[#F8F7F4] rounded-full overflow-hidden border border-[#E5E3DD]/60">
+          <div id="progressBar" class="h-full bg-[#0F4C5C] rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p class="text-xs text-[#5F6B7A] mt-2.5">
+          Оберіть варіант, що найточніше описує Ваш стан: <strong>1</strong> — Повністю не згоден(на), <strong>2</strong> — Скоріше не згоден(на), <strong>3</strong> — Скоріше згоден(на), <strong>4</strong> — Повністю згоден(на).
+        </p>
+      </div>
+
+      <!-- Validation Alert -->
+      <div id="validationAlert" class="hidden bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-xl text-sm flex items-center justify-between">
+        <span>Будь ласка, надайте відповідь на всі виділені твердження перед переходом далі.</span>
+        <button type="button" onclick="hideValidation()" class="text-amber-800 hover:text-amber-950 font-semibold text-xs ml-4">Закрити</button>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="questionsContainer" class="space-y-4"></div>
+
+      <!-- Bottom Navigation -->
+      <div class="flex items-center justify-between pt-2 pb-6">
+        <button
+          id="prevStepBtn"
+          type="button"
+          onclick="prevStep()"
+          class="px-5 py-3 rounded-xl border border-[#CBD5E1] bg-white hover:bg-[#F8F7F4] text-[#1E242B] font-medium text-sm transition"
+        >
+          ← Назад
+        </button>
+
+        <span id="stepIndicator" class="text-xs font-medium text-[#5F6B7A]">Крок 1 з 2</span>
+
+        <button
+          id="nextStepBtn"
+          type="button"
+          onclick="nextStep()"
+          class="px-6 py-3 rounded-xl bg-[#0F4C5C] hover:bg-[#0A3642] text-white font-medium text-sm transition shadow-xs"
+        >
+          Далі (твердження 9–16) →
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: FINAL REPORT -->
+    <section id="resultsScreen" class="hidden space-y-6">
+      <!-- Report Header & Export Controls -->
+      <div class="bg-[#1E242B] text-white rounded-2xl p-6 sm:p-8 shadow-xs">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <div class="text-xs uppercase tracking-widest text-teal-300 font-semibold mb-1">
+              Профіль вигорання • Опитувальник OLBI
+            </div>
+            <h2 id="reportMainTitle" class="text-2xl font-semibold tracking-tight">
+              Результати оцінки професійного вигорання
+            </h2>
+            <p id="reportSubtitle" class="text-sm text-slate-300 mt-1"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 no-print">
+            <button
+              type="button"
+              onclick="copyReportToClipboard()"
+              class="px-4 py-2.5 rounded-xl bg-white text-[#1E242B] hover:bg-slate-100 font-semibold text-sm transition flex items-center gap-2 shadow-xs"
+            >
+              <svg class="w-4 h-4 text-[#0F4C5C]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+              </svg>
+              <span>Скопіювати звіт для консультанта</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="downloadTxtReport()"
+              class="px-4 py-2.5 rounded-xl bg-[#0F4C5C] hover:bg-[#0A3642] text-white font-medium text-sm border border-teal-700/60 transition"
+            >
+              Завантажити звіт (.TXT)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. Subscale Gauges -->
+      <div class="bg-white rounded-2xl border border-[#E5E2DC] p-6 sm:p-8 shadow-xs print-card space-y-6">
+        <div class="border-b border-[#E5E2DC] pb-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#0F4C4C] mb-1">1. Кількісні показники за шкалами</div>
+          <h3 class="text-lg font-semibold text-[#18181B]">Профіль виснаження та відчуження від роботи</h3>
+        </div>
+
+        <div id="subscaleGaugesContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+
+        <div class="bg-[#FAF9F6] rounded-xl p-4 border border-[#E5E2DC] text-xs text-[#52525B] leading-relaxed">
+          <strong class="text-[#18181B]">Інтерпретація шкал (Demerouti &amp; Bakker, 2003):</strong>
+          в оригінальній методиці обидві шкали оцінюються окремо як неперервний показник від <strong>1.00</strong> до <strong>4.00</strong> балів (чим вищий бал, тим сильніше виражений відповідний вимір). Значення <strong>2.25</strong> — це дослідницький орієнтир за Peterson et al. (2008), отриманий на вибірці медичних працівників, а не офіційний клінічний поріг. Показник <strong>&lt; 2.25</strong> розташований нижче цього орієнтира, показник <strong>≥ 2.25</strong> — вище. Результат не є медичним чи психологічним діагнозом.
+        </div>
+      </div>
+
+      <!-- 2. 2x2 Matrix for Career Consulting -->
+      <div class="bg-white rounded-2xl border border-[#E5E3DD] p-6 sm:p-8 shadow-xs print-card space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E5E3DD] pb-4">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#0F4C5C] mb-1">2. Матриця інтерпретації (2×2)</div>
+            <h3 class="text-lg font-semibold text-[#1E242B]">Орієнтовний квадрант для кар'єрного консультування</h3>
+          </div>
+          <span id="activeQuadrantBadge" class="inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs font-semibold border"></span>
+        </div>
+
+        <!-- Visual 2x2 Grid -->
+        <div id="quadrantGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- Detailed Consultant Focus -->
+        <div id="quadrantSynthesisBox" class="p-5 rounded-xl bg-[#F8F7F4] border border-[#E5E3DD] space-y-2"></div>
+      </div>
+
+      <!-- Footer Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 no-print">
+        <button
+          type="button"
+          onclick="returnToEdit()"
+          class="px-4 py-2.5 rounded-xl border border-[#CBD5E1] bg-white hover:bg-[#F8F7F4] text-[#1E242B] font-medium text-sm transition"
+        >
+          ← Переглянути або змінити відповіді
+        </button>
+
+        <button
+          type="button"
+          onclick="openResetModal()"
+          class="px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50/60 hover:bg-rose-50 text-rose-700 font-medium text-sm transition"
+        >
+          Пройти заново
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-[#1E242B] text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2.5">
+    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage">Звіт скопійовано</span>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-[#E5E3DD]">
+      <h3 class="text-base font-semibold text-[#1E242B] mb-2">Пройти опитувальник заново?</h3>
+      <p class="text-sm text-[#5F6B7A] mb-5">Усі поточні відповіді та сформований звіт буде очищено.</p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeResetModal()" class="px-4 py-2 rounded-xl border border-[#CBD5E1] text-[#1E242B] text-sm font-medium hover:bg-[#F8F7F4]">
+          Скасувати
+        </button>
+        <button type="button" onclick="executeReset()" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-medium hover:bg-rose-700">
+          Очистити
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-[#E5E3DD] py-5 px-4 text-center text-xs text-[#5F6B7A] space-y-1.5 no-print">
+    <p>Oldenburg Burnout Inventory (OLBI) • E. Demerouti, A. B. Bakker, I. Vardakou, & A. Kantas (2003)</p>
+    <p>Орієнтир 2.25: Peterson et al. (2008), вибірка медичних працівників; офіційного клінічного порога в методики немає.</p>
+    <p>Український переклад неофіційний і не проходив окремої валідації. Результат має довідковий характер і не замінює консультацію фахівця.</p>
+  </footer>
+
+  <script>
+    // Set default date in optional session field
+    document.addEventListener('DOMContentLoaded', () => {
+      const noteInput = document.getElementById('sessionNote');
+      if (noteInput && !noteInput.value) {
+        noteInput.value = new Date().toLocaleDateString('uk-UA');
+      }
+    });
+
+    // =========================================================================
+    // 16 ТВЕРДЖЕНЬ OLBI (DEMEROUTI & BAKKER, 2003)
+    // =========================================================================
+    // Шкала:
+    // 1 = Повністю не згоден(на)
+    // 2 = Скоріше не згоден(на)
+    // 3 = Скоріше згоден(на)
+    // 4 = Повністю згоден(на)
+    //
+    // Ключ підрахунку:
+    // Exhaustion (8): 2, 4, 5(R), 8, 10(R), 12, 14(R), 16(R)
+    // Disengagement (8): 1(R), 3, 6, 7(R), 9, 11, 13(R), 15(R)
+    const OLBI_ITEMS = [
+      { id: 1,  scale: 'disengagement', reverse: true,  text: "Я завжди знаходжу нові та цікаві аспекти у своїй роботі." },
+      { id: 2,  scale: 'exhaustion',    reverse: false, text: "Бувають дні, коли я відчуваю втому ще до того, як приходжу на роботу." },
+      { id: 3,  scale: 'disengagement', reverse: false, text: "Усе частіше трапляється, що я говорю про свою роботу в негативному ключі." },
+      { id: 4,  scale: 'exhaustion',    reverse: false, text: "Після роботи мені зазвичай потрібно більше часу, ніж раніше, щоб розслабитися і відчути себе краще." },
+      { id: 5,  scale: 'exhaustion',    reverse: true,  text: "Я дуже добре витримую тиск на своїй роботі." },
+      { id: 6,  scale: 'disengagement', reverse: false, text: "Останнім часом я схильний(на) менше думати на роботі та виконувати завдання майже механічно." },
+      { id: 7,  scale: 'disengagement', reverse: true,  text: "Моя робота є для мене позитивним викликом." },
+      { id: 8,  scale: 'exhaustion',    reverse: false, text: "Під час роботи я часто відчуваю емоційне виснаження." },
+      { id: 9,  scale: 'disengagement', reverse: false, text: "З часом можна втратити внутрішній зв'язок із власною роботою." },
+      { id: 10, scale: 'exhaustion',    reverse: true,  text: "Після роботи в мене зазвичай залишається достатньо енергії для дозвілля та особистих занять." },
+      { id: 11, scale: 'disengagement', reverse: false, text: "Іноді мені стає огидною думка про мої робочі завдання." },
+      { id: 12, scale: 'exhaustion',    reverse: false, text: "Після роботи я зазвичай почуваюся знесиленим(ою) та виснаженим(ою)." },
+      { id: 13, scale: 'disengagement', reverse: true,  text: "Це єдина сфера діяльності, у якій я можу себе уявити." },
+      { id: 14, scale: 'exhaustion',    reverse: true,  text: "Зазвичай я добре справляюся з обсягом своєї роботи." },
+      { id: 15, scale: 'disengagement', reverse: true,  text: "Я відчуваю дедалі більшу залученість у свою роботу." },
+      { id: 16, scale: 'exhaustion',    reverse: true,  text: "Коли я працюю, я зазвичай почуваюся енергійним(ою)." }
+    ];
+
+    const SCALE_OPTIONS = [
+      { value: 1, label: "Повністю не згоден(на)" },
+      { value: 2, label: "Скоріше не згоден(на)" },
+      { value: 3, label: "Скоріше згоден(на)" },
+      { value: 4, label: "Повністю згоден(на)" }
+    ];
+
+    const STEPS = [
+      { title: "Частина 1 з 2 • Твердження 1–8", ids: [1, 2, 3, 4, 5, 6, 7, 8] },
+      { title: "Частина 2 з 2 • Твердження 9–16", ids: [9, 10, 11, 12, 13, 14, 15, 16] }
+    ];
+
+    let responses = {}; // { [1..16]: 1..4 }
+    let currentStep = 0;
+    let lastReportData = null;
+
+    function startAssessment() {
+      document.getElementById('introScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      document.getElementById('resetTopBtn').classList.remove('hidden');
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderStep() {
+      const step = STEPS[currentStep];
+      const container = document.getElementById('questionsContainer');
+      container.innerHTML = '';
+
+      document.getElementById('stepTitle').textContent = step.title;
+      document.getElementById('stepIndicator').textContent = `Крок ${currentStep + 1} з ${STEPS.length}`;
+
+      const prevBtn = document.getElementById('prevStepBtn');
+      prevBtn.textContent = currentStep === 0 ? "← До опису методики" : "← Попередні 8 питань";
+
+      const nextBtn = document.getElementById('nextStepBtn');
+      if (currentStep === STEPS.length - 1) {
+        nextBtn.textContent = "Сформувати звіт →";
+        nextBtn.classList.remove('bg-[#0F4C5C]', 'hover:bg-[#0A3642]');
+        nextBtn.classList.add('bg-emerald-700', 'hover:bg-emerald-800');
+      } else {
+        nextBtn.textContent = "Далі (твердження 9–16) →";
+        nextBtn.classList.add('bg-[#0F4C5C]', 'hover:bg-[#0A3642]');
+        nextBtn.classList.remove('bg-emerald-700', 'hover:bg-emerald-800');
+      }
+
+      step.ids.forEach(id => {
+        const item = OLBI_ITEMS.find(q => q.id === id);
+        const selected = responses[id] || null;
+
+        const card = document.createElement('div');
+        card.id = `card-q-${id}`;
+        card.className = "bg-white rounded-2xl border border-[#E5E3DD] p-5 sm:p-6 shadow-xs transition-all";
+
+        const buttonsHtml = SCALE_OPTIONS.map(opt => {
+          const isSelected = selected === opt.value;
+          const btnClass = isSelected
+            ? 'bg-[#0F4C5C] text-white border-[#0F4C5C] font-semibold shadow-xs'
+            : 'bg-[#F8F7F4] text-[#1E242B] border-[#E5E3DD] hover:border-[#0F4C5C]/50 hover:bg-slate-100 font-medium';
+
+          return `
+            <button
+              type="button"
+              onclick="selectAnswer(${id}, ${opt.value})"
+              class="scale-btn px-3 py-3 rounded-xl border text-xs sm:text-sm text-center leading-snug flex flex-col items-center justify-center ${btnClass}"
+            >
+              <span class="text-[11px] opacity-75 mb-0.5">${opt.value}</span>
+              <span>${opt.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3.5 mb-4">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#0F4C5C]/10 text-[#0F4C5C] text-xs font-semibold shrink-0 mt-0.5">
+              ${id}
+            </span>
+            <p class="text-[#1E242B] text-sm sm:text-base font-medium leading-snug">
+              ${item.text}
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            ${buttonsHtml}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    function selectAnswer(id, val) {
+      responses[id] = val;
+      hideValidation();
+
+      const card = document.getElementById(`card-q-${id}`);
+      if (card) {
+        card.classList.remove('ring-2', 'ring-amber-400', 'border-amber-300');
+        const buttons = card.querySelectorAll('button');
+        buttons.forEach((btn, index) => {
+          const optVal = index + 1;
+          btn.className = optVal === val
+            ? 'scale-btn px-3 py-3 rounded-xl border text-xs sm:text-sm text-center leading-snug flex flex-col items-center justify-center bg-[#0F4C5C] text-white border-[#0F4C5C] font-semibold shadow-xs'
+            : 'scale-btn px-3 py-3 rounded-xl border text-xs sm:text-sm text-center leading-snug flex flex-col items-center justify-center bg-[#F8F7F4] text-[#1E242B] border-[#E5E3DD] hover:border-[#0F4C5C]/50 hover:bg-slate-100 font-medium';
+        });
+      }
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const count = Object.keys(responses).length;
+      const pct = Math.round((count / OLBI_ITEMS.length) * 100);
+      document.getElementById('progressCounter').textContent = `Заповнено: ${count} / ${OLBI_ITEMS.length} (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function prevStep() {
+      hideValidation();
+      if (currentStep > 0) {
+        currentStep--;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        document.getElementById('quizScreen').classList.add('hidden');
+        document.getElementById('introScreen').classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function nextStep() {
+      const step = STEPS[currentStep];
+      const missing = step.ids.filter(id => !responses[id]);
+
+      if (missing.length > 0) {
+        document.getElementById('validationAlert').classList.remove('hidden');
+        missing.forEach(id => {
+          const card = document.getElementById(`card-q-${id}`);
+          if (card) card.classList.add('ring-2', 'ring-amber-400', 'border-amber-300');
+        });
+        const firstMissing = document.getElementById(`card-q-${missing[0]}`);
+        if (firstMissing) firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      hideValidation();
+      if (currentStep < STEPS.length - 1) {
+        currentStep++;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        computeAndRenderReport();
+      }
+    }
+
+    function hideValidation() {
+      document.getElementById('validationAlert').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // ПІДРАХУНОК ТА ІНТЕРПРЕТАЦІЯ РЕЗУЛЬТАТІВ
+    // =========================================================================
+    function getScaleThresholdInfo(mean, cutoff = 2.25) {
+      if (mean >= cutoff) {
+        return {
+          statusLabel: `Вище орієнтира (≥ ${cutoff.toFixed(2)})`,
+          barColor: "bg-amber-600",
+          textColor: "text-amber-800",
+          isElevated: true
+        };
+      }
+      return {
+        statusLabel: `Нижче орієнтира (< ${cutoff.toFixed(2)})`,
+        barColor: "bg-[#0F4C4C]",
+        textColor: "text-emerald-700",
+        isElevated: false
+      };
+    }
+
+    function computeAndRenderReport() {
+      const scoredItems = OLBI_ITEMS.map(item => {
+        const raw = responses[item.id];
+        const scored = item.reverse ? (5 - raw) : raw;
+        return { ...item, raw, scored };
+      });
+
+      const exhaustionItems = scoredItems.filter(i => i.scale === 'exhaustion');
+      const disengagementItems = scoredItems.filter(i => i.scale === 'disengagement');
+
+      const exTotal = exhaustionItems.reduce((sum, i) => sum + i.scored, 0);
+      const disTotal = disengagementItems.reduce((sum, i) => sum + i.scored, 0);
+
+      const exMean = Number((exTotal / 8).toFixed(2));
+      const disMean = Number((disTotal / 8).toFixed(2));
+
+      const exInfo = getScaleThresholdInfo(exMean, 2.25);
+      const disInfo = getScaleThresholdInfo(disMean, 2.25);
+
+      const exHigh = exInfo.isElevated;
+      const disHigh = disInfo.isElevated;
+
+      // Матриця 2×2 для кар'єрного консультування керівників
+      const QUADRANTS = [
+        {
+          id: 'Q1',
+          active: !exHigh && !disHigh,
+          code: "Q1 • Ресурсний стан / Залученість",
+          condition: "Виснаження < 2.25 (нижче орієнтира) + Відчуження < 2.25 (нижче орієнтира)",
+          badgeClass: "bg-emerald-50 text-emerald-800 border-emerald-200",
+          summary: "Енергетичний ресурс керівника та ціннісний зв'язок із роботою збережені. Кар'єрний запит формується з позиції сили — для масштабування впливу, переходу на наступний рівень складності або стратегічного розвитку без тиску вигорання."
+        },
+        {
+          id: 'Q2',
+          active: exHigh && !disHigh,
+          code: "Q2 • Енергетичне перевантаження при збереженні сенсу",
+          condition: "Виснаження ≥ 2.25 (вище орієнтира) + Відчуження < 2.25 (нижче орієнтира)",
+          badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
+          summary: "Керівник зберігає залученість та інтерес до справи, але накопичив фізичне й когнітивне перевантаження (показник виснаження вище орієнтира 2.25). На сесії першочергово потрібен редизайн ролі, делегування та відновлення графіка (рекавері), а не різка зміна кар'єрного треку."
+        },
+        {
+          id: 'Q3',
+          active: !exHigh && disHigh,
+          code: "Q3 • Ціннісний розрив / Дистанціювання",
+          condition: "Виснаження < 2.25 (нижче орієнтира) + Відчуження ≥ 2.25 (вище орієнтира)",
+          badgeClass: "bg-amber-50 text-amber-900 border-amber-200",
+          summary: "Енергетичний ресурс збережений, проте інтерес і внутрішній зв'язок із поточними завданнями знижені (відчуження вище орієнтира ≥ 2.25). Це сигнал переростання поточної ролі чи культури компанії — сприятливий момент для кар'єрної трансформації, зміни мандату або переходу в нову роль."
+        },
+        {
+          id: 'Q4',
+          active: exHigh && disHigh,
+          code: "Q4 • Поєднане перевищення орієнтира (виснаження + відчуження)",
+          condition: "Виснаження ≥ 2.25 (вище орієнтира) + Відчуження ≥ 2.25 (вище орієнтира)",
+          badgeClass: "bg-orange-50 text-orange-900 border-orange-200",
+          summary: "Одночасно зафіксовано перевищення орієнтира (≥ 2.25) як за виснаженням ресурсу, так і за дистанціюванням від роботи. У такому стані є ризик ухвалити імпульсивне рішення про звільнення лише для зняття напруги. Рекомендована стратегія: спершу протокол відновлення ресурсу, і після стабілізації — ухвалення стратегічних кар'єрних рішень."
+        }
+      ];
+
+      const activeQ = QUADRANTS.find(q => q.active);
+
+      lastReportData = {
+        exTotal,
+        disTotal,
+        exMean,
+        disMean,
+        exInfo,
+        disInfo,
+        activeQ
+      };
+
+      // Заголовок звіту
+      const rName = document.getElementById('respondentName').value.trim();
+      const sNote = document.getElementById('sessionNote').value.trim() || new Date().toLocaleDateString('uk-UA');
+      document.getElementById('reportMainTitle').textContent = rName
+        ? `Результати OLBI: ${rName}`
+        : "Результати оцінки професійного вигорання (OLBI)";
+      document.getElementById('reportSubtitle').textContent = `Дата / примітка: ${sNote} • Опитувальник Е. Демеруті та А. Баккера (16 тверджень)`;
+
+      // Шкали з вертикальним маркером орієнтира 2.25 (позиція: (2.25 - 1) / 3 * 100 = 41.67%)
+      const exWidth = Math.min(100, Math.max(4, ((exMean - 1) / 3) * 100));
+      const disWidth = Math.min(100, Math.max(4, ((disMean - 1) / 3) * 100));
+      const thresholdMarkerPos = ((2.25 - 1) / 3) * 100;
+
+      document.getElementById('subscaleGaugesContainer').innerHTML = `
+        <div class="p-5 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-[#18181B]">Виснаження (Exhaustion)</div>
+              <div class="text-xs text-[#52525B]">Сума балів: <strong>${exTotal}</strong> з 32 (діапазон 8–32)</div>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-bold text-[#18181B] tabular-nums">${exMean.toFixed(2)} <span class="text-xs font-normal text-[#52525B]">/ 4.00</span></div>
+            </div>
+          </div>
+
+          <div class="relative w-full h-3 bg-white rounded-full overflow-hidden border border-[#E5E2DC]">
+            <div class="h-full ${exInfo.barColor} rounded-full transition-all duration-500" style="width: ${exWidth}%"></div>
+            <div class="absolute top-0 bottom-0 w-0.5 bg-slate-800/60" style="left: ${thresholdMarkerPos}%" title="Орієнтир: 2.25"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-0.5">
+            <span class="font-semibold ${exInfo.textColor}">${exInfo.statusLabel}</span>
+            <span class="text-[#52525B]">Шкала 1.00–4.00</span>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-xl bg-[#FAF9F6] border border-[#E5E2DC] space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-sm font-semibold text-[#18181B]">Відчуження від роботи (Disengagement)</div>
+              <div class="text-xs text-[#52525B]">Сума балів: <strong>${disTotal}</strong> з 32 (діапазон 8–32)</div>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-bold text-[#18181B] tabular-nums">${disMean.toFixed(2)} <span class="text-xs font-normal text-[#52525B]">/ 4.00</span></div>
+            </div>
+          </div>
+
+          <div class="relative w-full h-3 bg-white rounded-full overflow-hidden border border-[#E5E2DC]">
+            <div class="h-full ${disInfo.barColor} rounded-full transition-all duration-500" style="width: ${disWidth}%"></div>
+            <div class="absolute top-0 bottom-0 w-0.5 bg-slate-800/60" style="left: ${thresholdMarkerPos}%" title="Орієнтир: 2.25"></div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs pt-0.5">
+            <span class="font-semibold ${disInfo.textColor}">${disInfo.statusLabel}</span>
+            <span class="text-[#52525B]">Шкала 1.00–4.00</span>
+          </div>
+        </div>
+      `;
+
+      // Матриця 2×2
+      const activeBadge = document.getElementById('activeQuadrantBadge');
+      activeBadge.className = `inline-flex items-center px-3.5 py-1.5 rounded-xl text-xs font-semibold border ${activeQ.badgeClass}`;
+      activeBadge.textContent = activeQ.code;
+
+      document.getElementById('quadrantGrid').innerHTML = QUADRANTS.map(q => {
+        const cardStyle = q.active
+          ? 'bg-white border-2 border-[#0F4C4C] shadow-xs'
+          : 'bg-[#FAF9F6]/60 border border-[#E5E2DC] opacity-70';
+        const marker = q.active
+          ? '<span class="px-2 py-0.5 rounded-md bg-[#0F4C4C] text-white text-[11px] font-semibold">Поточний профіль</span>'
+          : '';
+
+        return `
+          <div class="p-4 rounded-xl ${cardStyle} space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[#18181B]">${q.code}</span>
+              ${marker}
+            </div>
+            <div class="text-[11px] text-[#52525B] font-medium">${q.condition}</div>
+            <p class="text-xs text-[#52525B] leading-relaxed pt-1">${q.summary}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('quadrantSynthesisBox').innerHTML = `
+        <div class="text-xs font-semibold uppercase tracking-wider text-[#0F4C4C]">Фокус роботи на консультаційній сесії</div>
+        <div class="text-sm font-semibold text-[#18181B]">${activeQ.code}</div>
+        <p class="text-xs sm:text-sm text-[#52525B] leading-relaxed">${activeQ.summary}</p>
+      `;
+
+      // Відображення звіту
+      document.getElementById('introScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildConsultantTextReport() {
+      const rName = document.getElementById('respondentName').value.trim() || "Не вказано";
+      const sNote = document.getElementById('sessionNote').value.trim() || new Date().toLocaleDateString('uk-UA');
+      const d = lastReportData;
+
+      const lines = [
+        "ЗВІТ ЗА ОЛЬДЕНБУРЗЬКИМ ОПИТУВАЛЬНИКОМ ПРОФЕСІЙНОГО ВИГОРАННЯ (OLBI)",
+        "Методика: Oldenburg Burnout Inventory (E. Demerouti, A. B. Bakker, 2003)",
+        `Респондент: ${rName}`,
+        `Дата / примітка: ${sNote}`,
+        "======================================================================",
+        "1. ПОКАЗНИКИ ЗА ШКАЛАМИ (діапазон 1.00–4.00; орієнтир 2.25 за Peterson et al., 2008; не є діагнозом):",
+        `• Виснаження (Exhaustion): середній бал ${d.exMean.toFixed(2)} / 4.00 | сума ${d.exTotal} / 32 — ${d.exInfo.statusLabel}`,
+        `• Відчуження від роботи (Disengagement): середній бал ${d.disMean.toFixed(2)} / 4.00 | сума ${d.disTotal} / 32 — ${d.disInfo.statusLabel}`,
+        "======================================================================",
+        "2. ОРІЄНТОВНИЙ КВАДРАНТ (МАТРИЦЯ 2×2):",
+        `• Категорія: ${d.activeQ.code}`,
+        `• Критерій: ${d.activeQ.condition}`,
+        `• Рекомендація для сесії: ${d.activeQ.summary}`,
+        "======================================================================",
+        "Примітка: український переклад неофіційний; результат має довідковий характер."
+      ];
+
+      return lines.join('\n');
+    }
+
+    function copyReportToClipboard() {
+      const text = buildConsultantTextReport();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast("Звіт скопійовано в буфер обміну");
+      } catch (err) {
+        showToast("Не вдалося скопіювати. Скористайтеся завантаженням .TXT");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function downloadTxtReport() {
+      const text = buildConsultantTextReport();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = document.getElementById('respondentName').value.trim().replace(/\s+/g, '_') || 'OLBI_Report';
+      a.href = url;
+      a.download = `OLBI_${safeName}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Файл звіту (.TXT) завантажено");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 3000);
+    }
+
+    function returnToEdit() {
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+      currentStep = 0;
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openResetModal() {
+      document.getElementById('resetModal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('resetModal').classList.add('hidden');
+    }
+
+    function executeReset() {
+      responses = {};
+      currentStep = 0;
+      lastReportData = null;
+      document.getElementById('respondentName').value = '';
+      document.getElementById('sessionNote').value = new Date().toLocaleDateString('uk-UA');
+      closeResetModal();
+
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultsScreen').classList.add('hidden');
+      document.getElementById('resetTopBtn').classList.add('hidden');
+      document.getElementById('introScreen').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
